@@ -44,7 +44,7 @@ public class TransactionService {
                 .orElseThrow(() -> notFound("User not found"));
         Category category = findValidCategory(input, userId);
 
-        Transaction t = new Transaction();   // new object: ignores any id/user sent by the client
+        Transaction t = new Transaction();
         t.setUser(user);
         applyInput(t, input, category);
         return transactionRepository.save(t);
@@ -63,15 +63,11 @@ public class TransactionService {
         transactionRepository.delete(findOwned(id, userId));
     }
 
-    // ---------- helpers ----------
-
-    // Returns the transaction ONLY if it belongs to this user, otherwise 404
     private Transaction findOwned(Long id, Long userId) {
         return transactionRepository.findByIdAndUser(id, userId)
                 .orElseThrow(() -> notFound("Transaction not found with id " + id));
     }
 
-    // The category must belong to the same user AND match the transaction type
     private Category findValidCategory(Transaction input, Long userId) {
         if (input.getCategory() == null || input.getCategory().getId() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "category.id is required");
@@ -87,7 +83,6 @@ public class TransactionService {
         return category;
     }
 
-    // Copy ONLY the allowed fields (never id, user, createdAt)
     private void applyInput(Transaction t, Transaction input, Category category) {
         t.setTitle(input.getTitle().trim());
         t.setAmount(input.getAmount());

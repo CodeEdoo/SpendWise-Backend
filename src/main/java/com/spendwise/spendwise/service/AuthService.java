@@ -54,14 +54,12 @@ public class AuthService {
 
         List<Category> categories = new ArrayList<>();
 
-        // Income Categories
         categories.add(new Category("Salary", TransactionType.INCOME, savedUser));
         categories.add(new Category("Freelance", TransactionType.INCOME, savedUser));
         categories.add(new Category("Investment", TransactionType.INCOME, savedUser));
         categories.add(new Category("Gift", TransactionType.INCOME, savedUser));
         categories.add(new Category("Other", TransactionType.INCOME, savedUser));
 
-        // Expense Categories
         categories.add(new Category("Food", TransactionType.EXPENSE, savedUser));
         categories.add(new Category("Transportation", TransactionType.EXPENSE, savedUser));
         categories.add(new Category("Shopping", TransactionType.EXPENSE, savedUser));

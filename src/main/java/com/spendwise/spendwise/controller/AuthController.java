@@ -58,11 +58,9 @@ public class AuthController {
                     new UsernamePasswordAuthenticationToken(
                             request.getEmail().trim().toLowerCase(), request.getPassword()));
         } catch (org.springframework.security.core.AuthenticationException e) {
-            // same message for wrong email or wrong password (don't reveal which one)
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password");
         }
 
-        // Prevent session fixation: always start a fresh session after login
         HttpSession old = httpRequest.getSession(false);
         if (old != null) {
             old.invalidate();
@@ -87,7 +85,6 @@ public class AuthController {
         return ResponseEntity.noContent().build();
     }
 
-    // Who am I? (the frontend will use this to know if someone is logged in)
     @GetMapping("/me")
     public Map<String, Object> me(Authentication authentication) {
         CustomUserDetails u = (CustomUserDetails) authentication.getPrincipal();
