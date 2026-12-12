@@ -1,0 +1,5 @@
+$kind: http-request
+name: Hello
+order: 1000
+method: GET
+url: '{{base_url}}/api/hello'

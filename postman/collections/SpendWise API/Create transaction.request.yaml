@@ -1,0 +1,20 @@
+$kind: http-request
+name: Create transaction
+order: 3000
+method: POST
+url: '{{base_url}}/api/transactions'
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Groceries",
+      "amount": 45.50,
+      "type": "EXPENSE",
+      "description": "Weekly grocery shopping",
+      "transactionDate": "2026-12-10",
+      "category": {
+        "id": 1
+      }
+    }

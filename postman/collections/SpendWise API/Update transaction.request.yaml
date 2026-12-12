@@ -1,0 +1,21 @@
+$kind: http-request
+name: Update transaction
+order: 5000
+method: PUT
+url: '{{base_url}}/api/transactions/:id'
+pathVariables:
+  - key: id
+    value: '1'
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Groceries (updated)",
+      "amount": 52.00,
+      "type": "EXPENSE",
+      "description": "Weekly groceries",
+      "transactionDate": "2026-12-10",
+      "category": { "id": 1 }
+    }
